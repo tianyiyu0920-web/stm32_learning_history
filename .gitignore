@@ -30,3 +30,6 @@ build/
 Thumbs.db
 .vscode/
 .obsidian/workspace*.json
+
+# === 芯片手册 ===
+.pdf
