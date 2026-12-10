@@ -1,4 +1,4 @@
-TARGET := led
+TARGET := key
 CROSS_COMPILE := arm-none-eabi-
 
 CC := $(CROSS_COMPILE)gcc
@@ -7,12 +7,16 @@ OBJDUMP := $(CROSS_COMPILE)objdump
 SIZE := $(CROSS_COMPILE)size
 
 INCDIRS := 	projects \
-			bsp \
+			bsp/led \
+			bsp/clk \
+			bsp/key \
 			cmsis \
 			driver
 
 SRCDIRS :=	projects \
-			bsp \
+			bsp/led \
+			bsp/clk \
+			bsp/key \
 			driver
 
 INCLUDE := $(patsubst %, -I %,$(INCDIRS))
