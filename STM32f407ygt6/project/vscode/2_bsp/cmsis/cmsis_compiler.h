@@ -25,7 +25,10 @@
 #ifndef __CMSIS_COMPILER_H
 #define __CMSIS_COMPILER_H
 
-#include <stdint.h>
+#include "cc.h"
+#ifndef __GNUC__
+#define __GNUC__
+#endif
 
 /*
  * Arm Compiler 4/5

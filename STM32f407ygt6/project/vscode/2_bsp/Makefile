@@ -6,16 +6,38 @@ OBJCOPY := $(CROSS_COMPILE)objcopy
 OBJDUMP := $(CROSS_COMPILE)objdump
 SIZE := $(CROSS_COMPILE)size
 
+INCDIRS := 	projects \
+			bsp \
+			cmsis \
+			driver
+
+SRCDIRS :=	projects \
+			bsp \
+			driver
+
+INCLUDE := $(patsubst %, -I %,$(INCDIRS))
+
+SFILES := $(foreach dir, $(SRCDIRS), $(wildcard $(dir)/*.S))
+CFILES := $(foreach dir, $(SRCDIRS), $(wildcard $(dir)/*.c))
+
+SFILESNODIR := $(notdir $(SFILES))
+CFILESNODIR := $(notdir $(CFILES))
+
+SOBJSNODIR := $(SFILESNODIR:.S=.o)
+COBJSNODIR := $(CFILESNODIR:.c=.o)
+
+SOBJS	:= $(addprefix objs/, $(SOBJSNODIR))
+COBJS	:= $(addprefix objs/, $(COBJSNODIR))
+
+OBJS   := $(SOBJS) $(COBJS)
+
+VPATH := $(SRCDIRS)
+
 MCU := -mcpu=cortex-m4 -mthumb
 DEFS := -DSTM32F407xx
-INC := -I.
-CFLAGS := $(MCU) $(DEFS) $(INC) -Wall -O0 -g -ffunction-sections -fdata-sections
-ASFLAGS := $(MCU) -Wall -g
+CFLAGS := $(MCU) $(DEFS) $(INCLUDE) -Wall -O2 -ffunction-sections -fdata-sections
+ASFLAGS := $(MCU) -Wall
 LDFLAGS := $(MCU) -TSTM32F407IGHX_FLASH.ld -nostdlib -Wl,--gc-sections -Wl,-Map=$(TARGET).map
-
-C_SRCS := $(wildcard *.c)
-S_SRCS := $(wildcard *.s)
-OBJS   := $(C_SRCS:.c=.o) $(S_SRCS:.s=.o)
 
 .PHONY:all
 all: $(TARGET).elf
@@ -26,10 +48,10 @@ $(TARGET).elf:$(OBJS)
 	$(OBJDUMP) -D $@ > $(TARGET).dis
 	$(SIZE) $@
 
-%.o: %.s
+$(SOBJS): objs/%.o: %.S
 	$(CC) $(ASFLAGS) -c -o $@ $<
 
-%.o: %.c
+$(COBJS): objs/%.o: %.c
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 .PHONY: clean
