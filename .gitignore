@@ -32,4 +32,4 @@ Thumbs.db
 .obsidian/workspace*.json
 
 # === 芯片手册 ===
-.pdf
+*.pdf
