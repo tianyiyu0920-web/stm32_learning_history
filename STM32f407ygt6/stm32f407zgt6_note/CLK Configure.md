@@ -1,0 +1,115 @@
+# Flash Configure
+- ==🔴before select pll as sysclk must config the flash memory access time 5 clk, enable Prefetch I-cache D-cache==
+- ==🔴FLASH_ACR:==
+	- Bit 10 DCEN: Data cache enable
+	- Bit 9 ICEN: Instruction cache enable
+	- Bit 8 PRFTEN: Prefetch enable
+	- Bits 2:0: These bits represent the ratio of the CPU clock period to the flash memory access time.
+		- 000: Zero wait state 
+		- 001: One wait state 
+		- 010: Two wait states
+		- ...
+		- 111: Seven wait states
+# CLK Feature
+- External crystal/ceramic resonator (HSE crystal)
+	- ==🔴The HSERDY flag in the RCC clock control register (RCC_CR) indicates if the high-speed external oscillator is stable or not.==
+	- ==🔴The HSE Crystal can be switched on and off using the HSEON bit in the RCC clock control register (RCC_CR).==
+- HSI clock
+	- ==🔵After reset, the factory calibration value is loaded in the HSICAL[7:0] bits in the RCC clock control register (RCC_CR).==
+	- ==🔵You can trim the HSI frequency in the application using the HSITRIM[4:0] bits in the RCC clock control register (RCC_CR).==
+	- ==🔵The HSIRDY flag in the RCC clock control register (RCC_CR) indicates if the HSI RC is stable or not.
+	- ==🔵The HSI RC can be switched on and off using the HSION bit in the RCC clock control register (RCC_CR).
+- PLL configuration:
+	-==🔴 it is recommended to configure PLL before enabling it (selection of the HSI or HSE oscillator as PLL clock source, and configuration of division factors M, N, P, and Q).
+	- A main PLL:
+		- The first output is used to generate the high speed system clock (up to ==🔴168 MHz)
+		- The second output is used to generate the clock for the USB OTG FS (48 MHz),the random analog generator (≤48 MHz) and the SDIO (≤48 MHz)
+	- A dedicated PLL:==🔵generate an accurate clock to achieve high-qualityaudio performance on the I2S interface.==
+- System clock (SYSCLK) selection
+	- ==🔴Status bits in the RCC clock control register (RCC_CR) indicate which clock(s) is (are) ready and which clock is currently used as the system clock.==
+# Register Configure
+- RCC_CR:
+	- ==🔴Bit 25 PLLRDY: Main PLL (PLL) clock ready flag Set by hardware to indicate that PLL is locked.
+		- 0: PLL unlocked 
+		- 1: PLL locked
+	- ==🔴Bit 24 PLLON: Main PLL (PLL) enable Set and cleared by software to enable PLL. Cleared by hardware when entering Stop or Standby mode. This bit cannot be reset if PLL clock is used as the system clock.
+		- 0: PLL OFF 
+		- 1: PLL ON
+	- ==🔴Bit 18 HSEBYP: 0: HSE oscillator not bypassed==
+	- ==🔴Bit 17 HSERDY: HSE clock ready flag
+		- 0: HSE oscillator not ready 
+		- 1: HSE oscillator ready
+	- ==🔴Bit 16 HSEON: HSE clock enable Set and cleared by software.Cleared by hardware to stop the HSE oscillator when entering Stop or Standby mode. This bit cannot be reset if the HSE oscillator is used directly or indirectly as the system clock.
+		- 0: HSE oscillator OFF 
+		- 1: HSE oscillator ON
+	- ==🔵Bit 1 HSIRDY: Internal high-speed clock ready flag==
+	- ==🔵Bit 0 HSION: Internal high-speed clock enable==
+- RCC_PLLCFGR
+	- ==🔵Bits 27:24 PLLQ: Main PLL (PLL) division factor for USB OTG FS, SDIO and random number generator clocks
+		- USB OTG FS clock frequency = VCO frequency / PLLQ with 2 ≤PLLQ ≤15
+		- 0000: PLLQ = 0, wrong configuration
+		- 0001: PLLQ = 1, wrong configuration
+		- 0010: PLLQ = 2
+		- 0011: PLLQ = 3
+		- 0100: PLLQ = 4
+		- ...
+		- 1111: PLLQ = 15
+	- ==🔴Bit 22 PLLSRC: Main PLL(PLL) and audio PLL (PLLI2S) entry clock source
+		- 0: HSI clock selected as PLL and PLLI2S clock entry
+		- 1: HSE oscillator clock selected as PLL and PLLI2S clock entry
+	- ==🔴Bits 17:16 PLLP: Main PLL (PLL) division factor for main system clock
+		- 00: PLLP = 2
+		- 01: PLLP = 4
+		- 10: PLLP = 6
+		- 11: PLLP = 8
+	- ==🔴Bits 14:6 PLLN: Main PLL (PLL) multiplication factor for VCO 50 ≤PLLN ≤432
+		- 000000000: PLLN = 0, wrong configuration
+		- ...
+		- 000000001: PLLN = 49, wrong configuration
+		- 000110010: PLLN = 50
+		- ...
+		- 110110001: PLLN = 433, wrong configuration
+		- ...
+		- 111111111: PLLN = 511, wrong configuration
+	- ==🔴Bits 5:0 PLLM: Division factor for the main PLL (PLL) and audio PLL (PLLI2S) input clock
+		- 000000: PLLM = 0, wrong configuration
+		- 000001: PLLM = 1, wrong configuration
+		- 000010: PLLM = 2
+		- ...
+		- 111111: PLLM = 63
+- RCC_CFGR
+	- ==🔴Bits 15:13 PPRE2: APB high-speed prescaler (APB2)==
+		- ==🟡recommand:100 (168/2=84Mhz)
+		- 0xx: AHB clock not divided
+		- 100: AHB clock divided by 2
+		- 101: AHB clock divided by 4
+		- 110: AHB clock divided by 8
+		- 111: AHB clock divided by 16
+	- ==🔴Bits 12:10 PPRE1: APB Low speed prescaler (APB1)==
+		- ==🟡recommand:101(168/4=42Mhz)
+		- 0xx: AHB clock not divided
+		- 100: AHB clock divided by 2
+		- 101: AHB clock divided by 4
+		- 110: AHB clock divided by 8
+		- 111: AHB clock divided by 16
+	- ==🔴Bits 7:4 HPRE: AHB prescaler
+		- ==recommand:0xxx not divided
+		- 0xxx: system clock not divided 
+		- 1000: system clock divided by 2
+		- 1001: system clock divided by 4
+		- 1010: system clock divided by 8
+		- 1011: system clock divided by 16
+		- 1100: system clock divided by 64
+		- 1101: system clock divided by 128
+		- 1110: system clock divided by 256
+		- 1111: system clock divided by 512
+	- Bits 3:2 SWS: System clock switch status Set and cleared by hardware to indicate which clock source is used as the system clock.
+		- 00: HSI oscillator used as the system clock 
+		- 01: HSE oscillator used as the system clock 
+		- 10: PLL used as the system clock
+		- 11: not applicable
+	- Bits 1:0 SW: System clock switch Set and cleared by software to select the system clock source
+		- 00: HSI oscillator selected as system clock 
+		- 01: HSE oscillator selected as system clock 
+		- 10: PLL selected as system clock
+		- 11: not allowed

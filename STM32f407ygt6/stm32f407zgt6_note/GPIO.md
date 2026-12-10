@@ -1,0 +1,84 @@
+# Enable RCC_GPIOx
+- ==🔴RCC_AHB1ENR==
+	- Bit 10 GPIOKEN: IO port K clock enable. 
+		- 0: IO port K clock disabled
+		- 1: IO port K clock enabled 
+	- Bit 9 GPIOJEN: IO port J clock enable. 
+		- 0: IO port J clock disabled
+		- 1: IO port J clock enabled 
+	- Bit 8 GPIOIEN: IO port I clock enable. 
+		- 0: IO port I clock disabled
+		- 1: IO port I clock enabled
+	- Bit 7 GPIOHEN: IO port H clock enable.
+		- 0: IO port H clock disabled 
+		- 1: IO port H clock enabled
+	- Bit 6 GPIOGEN: IO port G clock enable.
+		- 0: IO port G clock disabled 
+		- 1: IO port G clock enabled
+	- Bit 5 GPIOFEN: IO port F clock enable.
+		- 0: IO port F clock disabled 
+		- 1: IO port F clock enabled
+	- Bit 4 GPIOEEN: IO port E clock enable.
+		- 0: IO port E clock disabled 
+		- 1: IO port E clock enabled
+	- Bit 3 GPIODEN: IO port D clock enable
+		- 0: IO port D clock disabled
+		- 1: IO port D clock enabled
+	- Bit 2 GPIOCEN: IO port C clock enable.
+		- 0: IO port C clock disabled 
+		- 1: IO port C clock enabled
+	- Bit 1 GPIOBEN: IO port B clock enable. 
+		- 0: IO port B clock disabled
+		- 1: IO port B clock enabled 
+	- Bit 0 GPIOAEN: IO port A clock enable
+		- 0: IO port A clock disabled
+		- 1: IO port A clock enabled
+# GPIO_Config
+- GPIOx_MODER
+- ==🔴Note:0xA800 0000 for port A(SWDIO PA13 SWDCLK PA14)==
+	- MODERy1:0: Port x configuration bits (y = 0..15)
+		- 00: Input (reset state)
+		- 01: General purpose output mode
+		- 10: Alternate function mode
+		- 11: Analog mode
+- GPIOx_OTYPER
+	- Bits 15:0 OTy: Port x configuration bits (y = 0..15)
+		- 1: Output open-drain
+		- 0: Output push-pull (reset state)
+- GPIOx_OSPEEDR
+	- OSPEEDRy1:0: Port x configuration bits (y = 0..15)
+		- 00: Low speed 
+		- 01: Medium speed 
+		- 10: High speed 
+		- 11: Very high speed
+- GPIOx_PUPDR
+	- PUPDRy1:0: Port x configuration bits (y = 0..15)
+		- 00: No pull-up, pull-down
+		- 01: Pull-up 
+		- 10: Pull-down 
+		- 11: Reserved
+- GPIOx_IDR
+	- Bits 15:0 IDRy: Port input data (y = 0..15)
+- GPIOx_ODR
+	- Bits 15:0 ODRy: Port output data (y = 0..15)
+- GPIOx_BSRR
+	- Bits 31:16 BRy: Port x reset bit y (y = 0..15)
+	- Bits 15:0 BSy: Port x set bit y (y= 0..15)
+- GPIOx_AFRL
+	- Bits 31:0 AFRLy: Alternate function selection for port x bit y (y = 0..7)
+		- 0000: AF0 
+		- 0001: AF1 
+		- 0010: AF2 
+		- 0011: AF3
+		- ...
+		- 1111: AF15
+- GPIOx_AFRH
+	- Bits 31:0 AFRHy: Alternate function selection for port x bit y (y = 8..15)
+		- 0000: AF0 
+		- 0001: AF1 
+		- 0010: AF2 
+		- 0011: AF3
+		- ...
+		- 1111: AF15
+- ==🔵GPIOx_LCKR
+	- ==🔵GPIO_LOCK

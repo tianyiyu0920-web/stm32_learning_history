@@ -1,0 +1,11 @@
+- startup_stm32f407xx.s
+- stm32f407xx.h
+- core_cm4.h` + `cmsis_version.h` + `cmsis_compiler.h` + `cmsis_gcc.h
+	- NVIC
+	- Systick_configure
+- system_stm32f4xx.h + system_stm32f4xx.c
+	- System_Init():
+		- Enable FPU
+		- set VTOR_offset
+	- SystemCoreClockUpdate():
+		- update HCLK_freq

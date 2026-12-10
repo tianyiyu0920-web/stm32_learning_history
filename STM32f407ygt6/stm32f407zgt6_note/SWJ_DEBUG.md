@@ -1,0 +1,10 @@
+- By default, the JTAG-Debug Port is active.
+- If the debugger host wants to switch to the SW-DP, it must provide a dedicated JTAG sequence on ==🔴TMS/TCK== (respectively mapped to SWDIO and SWCLK) which disables the JTAG-DP and enables the SW-DP. This way it is possible to activate the SWDP using only the SWCLK and SWDIO pins.
+- This sequence is:
+	- Send more than 50 TCK cycles with TMS (SWDIO) =1
+	- Send the 16-bit sequence on TMS (SWDIO) = 0111100111100111 (MSB transmitted first)
+	- Send more than 50 TCK cycles with TMS (SWDIO) =1
+- Pin out:
+	- SWDIO: PA13
+	- SWCLK: PA14
+- 
