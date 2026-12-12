@@ -1,0 +1,38 @@
+# Normal_Mode
+## Register_Configure
+
+- TIMx_CR1
+	- ==🔴Bit 7 ARPE: Auto-reload preload enable
+		- 0: TIMx_ARR register is not buffered 
+		- 1: TIMx_ARR register is buffered
+	- ==🔴Bits 6:5 CMS: Center-aligned mode selection
+		- 00: Edge-aligned mode. The counter counts up or down depending on the direction bit ==🔴(DIR).
+		- 01: Center-aligned mode 1. Output compare interrupt flags are set only when the counter is counting down.
+		- 10: Center-aligned mode 2. Output compare interrupt flags are set only when the counter is counting up.
+		- 11: Center-aligned mode 3. Output compare interrupt flags are set only when the counter is counting down and up.
+	- ==🔴Bit 4 DIR: 
+		- 0: Counter used as upcounter 
+		- 1: Counter used as downcounter
+	- ==🔵Bit 3 OPM: One-pulse mode
+		- 0: Counter is not stopped at update event
+		- 1: Counter stops counting at the next update event (clearing the bit CEN)
+	- ==🔴Bit 2 URS==
+		- 0: Any of the following events generate an update interrupt or DMA request if enabled. These events can be:
+			- ==🔴Counter overflow/underflow
+			- ==🔴Setting the UG bit
+			- ==🔴Update generation through the slave mode controller
+		- 1: Only counter ==🔴overflow/underflow== generates an update interrupt or ==🔴DMA== request if enabled.
+	- ==🔴Bit 0 CEN: Counter enable==
+- TIMx_SR:
+	- Bit 0 UIF: Update interrupt flag
+		- 0: No update occurred.
+		- 1: Update interrupt pending. This bit is set by hardware when the registers are updated:
+			- At ==🔴overflow or underflow== and if the UDIS=0 in the TIMx_CR1 register.
+			- When CNT is reinitialized by software using the UG bit in TIMx_EGR register, if URS=0 and UDIS=0 in the TIMx_CR1 register
+			- When CNT is reinitialized by a trigger event (refer to the synchro control register description), if URS=0 and UDIS=0 in the TIMx_CR1 register.
+- ==🔴TIMx_PSC:
+	- Bits 15:0 PSC15:0: Prescaler value
+- ==🔴TIMx_ARR
+	- Bits 15:0 ARR15:0: Load value
+- ==🔴TIMx_EGR
+	- Bit 0 UG: Update generation

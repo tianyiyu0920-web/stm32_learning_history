@@ -1,0 +1,72 @@
+
+# Register Configure
+
+- RCC_CR:
+	- Bit 25 PLLRDY: PLL clock ready flag
+		- 0: PLL unlocked
+		- 1: PLL locked
+	- Bit 24 PLLON: PLL enable
+		- 0: PLL OFF 
+		- 1: PLL ON
+	- Bit 17 HSERDY: External high-speed clock ready flag
+		- 0: HSE oscillator not ready 
+		- 1: HSE oscillator ready
+	- Bit 16 HSEON: HSE clock enable
+		- 0: HSE oscillator OFF 
+		- 1: HSE oscillator ON
+- RCC_CFGR
+	- Bits 21:18 PLLMUL: PLL multiplication factor
+		- 0000: PLL input clock x 2
+		- 0001: PLL input clock x 3
+		- 1101: PLL input clock x 15
+		- 1110: PLL input clock x 16
+		- 1111: PLL input clock x 16
+	- Bit 16 PLLSRC: PLL entry clock source
+		- 0: HSI oscillator clock / 2 selected as PLL input clock
+		- 1: HSE oscillator clock selected as PLL input clock
+	- Bits 13:11 PPRE2: APB high-speed prescaler (APB2)
+		- 0xx: HCLK not divided 
+		- 100: HCLK divided by 2
+		- 101: HCLK divided by 4
+		- 110: HCLK divided by 8
+		- 111: HCLK divided by 16
+	- Bits 10:8 PPRE1: APB low-speed prescaler (APB1)
+		- 0xx: HCLK not divided
+		- 100: HCLK divided by 2
+		- 101: HCLK divided by 4
+		- 110: HCLK divided by 8
+		- 111: HCLK divided by 16
+	- Bits 7:4 HPRE: AHB prescaler
+		- 0xxx: SYSCLK not divided
+		- 1000: SYSCLK divided by 2
+		- 1001: SYSCLK divided by 4
+		- 1010: SYSCLK divided by 8
+		- 1011: SYSCLK divided by 16
+		- 1100: SYSCLK divided by 64
+		- 1101: SYSCLK divided by 128
+		- 1110: SYSCLK divided by 256
+		- 1111: SYSCLK divided by 512
+	- Bits 3:2 SWS: System clock switch status
+		- 00: HSI oscillator used as system clock 
+		- 01: HSE oscillator used as system clock 
+		- 10: PLL used as system clock
+		- 11: not applicable
+	- Bits 1:0 SW: System clock switch
+		- 00: HSI selected as system clock
+		- 01: HSE selected as system clock 
+		- 10: PLL selected as system clock 
+		- 11: not allowed
+- RCC_AHBENR
+- RCC_APB2ENR
+- RCC_APB1ENR
+
+# Enable Flash_prefetch and access_latency
+
+- FLASH_ACR
+	- Bit 4 PRFTBE: Prefetch buffer enable
+		- 0: Prefetch is disabled 
+		- 1: Prefetch is enabled
+	- Bits 2:0 LATENCY: Latency
+		- 000 Zero wait state, if 0 < SYSCLK< 24 MHz
+		- 001 One wait state, if 24 MHz < SYSCLK < 48 MHz
+		- 010 Two wait states, if 48 MHz < SYSCLK < 72 MHz
