@@ -1,0 +1,61 @@
+
+# Register Configure
+
+- SPI_CR1
+	- Bit 15 BIDIMODE:
+		- 0: full duplex
+		- 1: half duplex
+	- Bit 14 BIDIOE:
+		- only when BIDIMODE=1 ==🔴half duplex==
+		- 0 only receive
+	- Bit 11 DFF:
+		- 0: 8bit data frame
+		- 1: 16bit data frame
+	- bit 10 RXONLY:
+		- only when BIDIMODE=0 ==🔴full duplex==
+		- 0: receive only
+	- Bit 9 SSM:
+		- 0: hard CS
+		- 1: soft CS // the signal from NSS_Pin will be ignore only the SSI
+		- ==🔴Master soft NSS SSM=1 SSI=1==
+		- ==🔵Slave soft NSS SSM=1 SSI=0==
+	- Bit 8 SSI: Internal slave select
+		- only when SSM=1
+		- The value of this bit is ==🔴forced onto the NSS pin
+	- Bit 7 LSBFIRST:
+		- 0: MSB
+		- 1: LSB
+	- Bit 6 SPE: SPI enable
+	- Bits 5:3 BR2:0: Baud rate control
+		- 000: fPCLK/2 
+		- 001: fPCLK/4 
+		- 010: fPCLK/8
+		- ...
+		- 111: fPCLK/256
+	- Bit 2 MSTR:
+		- 0: Slave
+		- 1: Master
+	- BIt1 CPOL:
+		- 0: CK IDLE low
+		- 1: CK IDLE high
+	- Bit 0 CPHA:
+		- 0: The first clock transition is the first data capture edge 
+		- 1: The second clock transition is the first data capture edge
+- SPI_SR: 1:==🔴Occurred== 0:==🔵No Occurred==
+	- ==🔴Bit 7 BSY: Busy flag
+	- Bit 6 OVR: Overrun flag
+	- Bit 5 MODF: Mode fault
+	- Bit 4 CRCERR: CRC error flag
+	- Bit 3 UDR: Underrun flag
+	- Bit 1 TXE: Transmit buffer empty
+	- Bit 0 RXNE: Receive buffer not empty
+- SPI_DR
+	- Bits 15:0 DR15:0: Data register
+	- ==🔴A write to the data register will write into the Tx buffer and a read from the data register will return the value held in the Rx buffer==
+- SPI_CR2 1: ==🔴Enable== 0:==🔵Disable==
+	- ==🔴Bit 7 TXEIE: Tx buffer empty interrupt enable
+	- ==🔴Bit 6 RXNEIE: RX buffer not empty interrupt enable
+	- Bit 5 ERRIE: Error interrupt enable
+	- ==🔴Bit 1 TXDMAEN: Tx buffer DMA enable
+	- ==🔴Bit 0 RXDMAEN: Rx buffer DMA enable
+- 
